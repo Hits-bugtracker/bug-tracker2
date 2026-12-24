@@ -247,7 +247,7 @@ dotnet ef migrations add <ИмяМиграции>
 | `DELETE /api/software/{id}/members/{userId}` | тимлид ПО | убрать участника |
 | `GET /api/tickets` | все | видимые тикеты с фильтрами: `softwareId`, `status`, `priority`, `assigneeId`, `createdById`, `search` |
 | `GET /api/tickets/{id}` | все, кому тикет виден | карточка тикета |
-| `POST /api/tickets` | тестировщик, тимлид | создать тикет в своём ПО |
+| `POST /api/tickets` | тестировщик | создать тикет в своём ПО |
 | `PUT /api/tickets/{id}` | автор тикета | изменить; только в статусе «Новый» |
 | `DELETE /api/tickets/{id}` | тестировщик | удалить; только в статусе «Новый» |
 | `POST /api/tickets/{id}/plan` | тимлид | назначить ответственного, дедлайн и основание |
