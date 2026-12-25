@@ -1,33 +1,12 @@
 import { useState } from 'react'
 import { API_URL } from '../api/config.js'
 import { AuthContext } from './auth-context.js'
-
-const STORAGE_KEY = 'bugtracker-user'
+import { loadUser, saveUser } from './session.js'
 
 const roleLabels = {
     TeamLead: 'Тимлид',
     Tester: 'Тестировщик',
     Developer: 'Разработчик',
-}
-
-function loadUser() {
-    try {
-        const saved = localStorage.getItem(STORAGE_KEY)
-        return saved ? JSON.parse(saved) : null
-    } catch {
-        return null
-    }
-}
-
-function saveUser(user) {
-    try {
-        if (user) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(user))
-        } else {
-            localStorage.removeItem(STORAGE_KEY)
-        }
-    } catch {
-    }
 }
 
 export default function AuthProvider({ children }) {

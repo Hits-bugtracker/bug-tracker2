@@ -88,7 +88,7 @@ body {
 
 @media (max-width: 600px) {
   .app-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     align-content: start;
   }
 
@@ -613,7 +613,7 @@ body {
 
 .ticket-filters {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1.5fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr);
   gap: 18px;
   margin-top: 24px;
 }
@@ -644,7 +644,13 @@ body {
 
 @media (max-width: 800px) {
   .ticket-filters {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .ticket-filters {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

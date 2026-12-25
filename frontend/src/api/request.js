@@ -1,20 +1,9 @@
 import { API_URL } from './config.js'
+import { loadUser, saveUser } from '../auth/session.js'
 
-function getToken() {
-    try {
-        const saved = localStorage.getItem('bugtracker-user')
-        return saved ? JSON.parse(saved).token : null
-    } catch {
-        return null
-    }
-}
-
-function handleUnauthorized(response) {
-    if (response.status === 401 && getToken()) {
-        try {
-            localStorage.removeItem('bugtracker-user')
-        } catch {
-        }
+function handleUnauthorized(response, token) {
+    if (response.status === 401 && token && token === loadUser()?.token) {
+        saveUser(null)
         window.location.href = '/login'
     }
 }
@@ -25,6 +14,9 @@ async function readErrorMessage(response) {
     }
 
     const text = await response.text()
+    if (!text && response.status === 403) {
+        return 'У вашей учётной записи нет прав на это действие'
+    }
 
     try {
         const data = JSON.parse(text)
@@ -48,7 +40,7 @@ export async function request(path, options = {}) {
     if (!(options.body instanceof FormData)) {
         headers['Content-Type'] = 'application/json'
     }
-    const token = getToken()
+    const token = loadUser()?.token
     if (token) {
         headers.Authorization = `Bearer ${token}`
     }
@@ -63,7 +55,7 @@ export async function request(path, options = {}) {
     }
 
     if (!response.ok) {
-        handleUnauthorized(response)
+        handleUnauthorized(response, token)
         const error = new Error(await readErrorMessage(response))
         error.status = response.status
         throw error
@@ -77,7 +69,7 @@ export async function request(path, options = {}) {
 }
 
 export async function downloadFile(path, fileName) {
-    const token = getToken()
+    const token = loadUser()?.token
     let response
 
     try {
@@ -89,7 +81,7 @@ export async function downloadFile(path, fileName) {
     }
 
     if (!response.ok) {
-        handleUnauthorized(response)
+        handleUnauthorized(response, token)
         throw new Error(await readErrorMessage(response))
     }
 
