@@ -107,7 +107,12 @@ export default function TicketFormPage() {
     }
 
     function changeField(event) {
-        setForm({ ...form, [event.target.name]: event.target.value })
+        const { name, value } = event.target
+        setForm({ ...form, [name]: value })
+
+        if (errors[name] && value.trim()) {
+            setErrors({ ...errors, [name]: '' })
+        }
     }
 
     function addFiles(fileList) {
