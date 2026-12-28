@@ -13,20 +13,6 @@ import { getUnreadCount } from './api/notifications.js'
 
 function AppContent() {
   const { user, logout } = useAuth()
-  const location = useLocation()
-  const [unreadCount, setUnreadCount] = useState(0)
-
-  const refreshUnread = useCallback(() => {
-    getUnreadCount()
-      .then((data) => setUnreadCount(data.count))
-      .catch(() => {})
-  }, [])
-
-  useEffect(() => {
-    if (user) {
-      refreshUnread()
-    }
-  }, [user, location.pathname, refreshUnread])
 
   if (!user) {
     return (
@@ -37,6 +23,23 @@ function AppContent() {
       </Routes>
     )
   }
+
+  return <AuthenticatedLayout key={user.id} user={user} logout={logout} />
+}
+
+function AuthenticatedLayout({ user, logout }) {
+  const location = useLocation()
+  const [unreadCount, setUnreadCount] = useState(0)
+
+  const refreshUnread = useCallback(() => {
+    getUnreadCount()
+      .then((data) => setUnreadCount(data.count))
+      .catch(() => {})
+  }, [])
+
+  useEffect(() => {
+    refreshUnread()
+  }, [location.pathname, refreshUnread])
 
   return (
     <div className="app-layout">
